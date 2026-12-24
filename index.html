@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“Shamelessly copy”: the Jai in Zig</title>
+<meta name="description" content="Dated primary sources showing what Zig took from Jonathan Blow's Jai, mostly in Andrew Kelley's own words.">
+<style>
+  :root { color-scheme: light dark; --bg:#fbfaf7; --fg:#1e1d1a; --muted:#66625a; --line:#d9d5ca; --card:#f1eee6; --jai:#1d6b57; --zig:#a35200; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --fg:#e9e6de; --muted:#a29d92; --line:#383630; --card:#201f1c; --jai:#6fc9ae; --zig:#f0a350; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:56px 20px 72px; }
+  h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 16px; text-wrap:balance; }
+  h2 { font-size:1.5rem; margin:56px 0 12px; }
+  p { margin:0 0 12px; }
+  a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere; }
+  code, pre { font-family:ui-monospace,Consolas,Menlo,monospace; font-size:.88em; }
+  pre { background:var(--card); padding:14px 16px; overflow-x:auto; line-height:1.5; border-radius:6px; }
+  blockquote { margin:12px 0; padding:14px 18px; background:var(--card); border-radius:6px; }
+  blockquote p:last-child { margin:0; }
+  .lead { font-size:1.3rem; line-height:1.45; }
+  .src { font-size:.88rem; color:var(--muted); }
+  .lanes { display:grid; grid-template-columns:1fr 1fr; column-gap:64px; }
+  .lanes { position:sticky; top:0; z-index:1; background:var(--bg); margin-top:40px; padding:10px 0; font-weight:700; font-size:1.3rem; border-bottom:1px solid var(--line); }
+  .lanes span:first-child { color:var(--jai); text-align:right; } .lanes span:last-child { color:var(--zig); }
+  ol { list-style:none; margin:0; padding:28px 0; background:linear-gradient(var(--line),var(--line)) center/2px 100% no-repeat; }
+  li[class] { --c:var(--zig); position:relative; width:calc(50% - 32px); margin:0 0 20px auto; padding:16px 18px; background:var(--card); border-radius:8px; scroll-margin-top:72px; }
+  li.jai { --c:var(--jai); margin-left:0; }
+  li[class]::before { content:""; position:absolute; top:22px; left:-39px; width:14px; height:14px; border-radius:50%; background:var(--c); }
+  li.jai::before { left:auto; right:-39px; }
+  li:target { outline:2px solid var(--c); }
+  li h2 { font-size:1.12rem; line-height:1.35; margin:0 0 6px; }
+  li p:last-child { margin:0; }
+  li blockquote, li pre { margin:0 0 10px; padding:0; background:none; }
+  .when { margin:0 0 4px; font-size:.88rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .when b { color:var(--c); }
+  .from { font-size:.92rem; font-weight:600; margin-bottom:8px; } .from a { color:var(--jai); }
+  mark { background:none; color:var(--zig); font-weight:700; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); }
+  @media (max-width:720px) {
+    .lanes { display:none; }
+    ol { margin-top:28px; padding-left:28px; background-position:6px 0; }
+    li[class] { width:auto; margin-left:0; scroll-margin-top:16px; }
+    li[class]::before, li.jai::before { left:-28px; right:auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>“Shamelessly&nbsp;copy”: the Jai in Zig</h1>
+<p class="lead">Proof that Zig copied Jai's ideas for <a href="#run"><code>comptime</code></a>, <a href="#structs">generics</a> and <a href="#soa">struct of arrays</a>.</p>
+<p>Zig's creator, Andrew Kelley, was following Jonathan Blow's language, Jai, while he designed Zig.
+Here is what each of them published, in order.</p>
+
+<div class="lanes" aria-hidden="true"><span>Jai</span><span>Zig</span></div>
+<ol>
+<li class="jai">
+  <p class="when"><b>Jai</b> <time datetime="2014-09-19">2014-09-19</time></p>
+  <h2>Blow presents his ideas for a new language</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=TH9VCN6UkyQ">Ideas about a new programming language for games</a></p>
+</li>
+<li class="jai" id="run">
+  <p class="when"><b>Jai</b> <time datetime="2014-10-31">2014-10-31</time></p>
+  <h2>Compile-time execution</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=UTqZNujQOlA">Demo: Base language, compile-time execution</a></p>
+</li>
+<li class="jai" id="soa">
+  <p class="when"><b>Jai</b> <time datetime="2015-01-21">2015-01-21</time></p>
+  <h2>Struct of arrays</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=ZHqFrNyLlpA">Data-Oriented Demo: SOA, composition</a></p>
+</li>
+<li class="jai" id="poly">
+  <p class="when"><b>Jai</b> <time datetime="2015-04-01">2015-04-01</time></p>
+  <h2>Generic functions</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=BwqeFrlSpuI">Polymorphic Procedures, part 1</a> and <a href="https://www.youtube.com/watch?v=7Fsy2WaxLOY">part 2</a></p>
+</li>
+<li class="jai" id="ctx">
+  <p class="when"><b>Jai</b> <time datetime="2015-05-21">2015-05-21</time></p>
+  <h2>Allocators through a context</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=ciGQCP6HgqI">Demo: Implicit Context</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2015-08-05">2015-08-05</time></p>
+  <h2>Zig’s first commit</h2>
+  <p class="src"><a href="https://github.com/ziglang/zig/commit/8e08cf4bec80b87a7a22a18086a3db5c2c0f1772">Commit 8e08cf4, “init”</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2015-12-11">2015-12-11</time></p>
+  <h2>Pointer syntax</h2>
+  <blockquote><p>“jblow made a good point about this.”</p></blockquote>
+  <p class="src">Kelley, <a href="https://github.com/ziglang/zig/issues/10">issue #10</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2015-12-11">2015-12-11</time></p>
+  <h2>“running code at compile time macro”</h2>
+  <p>Kelley opens the issue, and later credits Blow for the idea.</p><p class="from"><a href="#run">← Jai demo, 13 months earlier</a></p>
+  <p class="src"><a href="https://github.com/ziglang/zig/issues/18">Issue #18</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2015-12-14">2015-12-14</time></p>
+  <h2>Pointer syntax, again</h2>
+  <blockquote><p>“jblow got it right”</p></blockquote>
+  <p class="src">Kelley, <a href="https://github.com/ziglang/zig/issues/33">issue #33</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2016-02-09">2016-02-09</time></p>
+  <h2>“Shamelessly copy”</h2>
+  <blockquote><p>“I've been following the project, and he has some great ideas that I plan to <mark>shamelessly copy</mark> such as Struct Of Array support. Running arbitrary code at compile time is on the table, but I haven't figured everything out about it yet.”</p></blockquote><p class="from"><a href="#soa">← Jai demo, one year earlier</a></p>
+  <p class="src">Kelley, asked about Jai features, <a href="https://news.ycombinator.com/item?id=11062622">Hacker News</a></p>
+</li>
+<li class="jai" id="structs">
+  <p class="when"><b>Jai</b> <time datetime="2016-03-17">2016-03-17</time></p>
+  <h2>Structs with parameters</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=2IBr0XZOPsk">Demo: Structs with Parameters</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2016-04-25">2016-04-25</time></p>
+  <h2>Blow credited for compile-time execution</h2>
+  <blockquote><p>“This idea was <mark>inspired by Jonathan Blow's language</mark> but I'm fairly confident in my decision now that we will not have a macro to run code at compile time.”</p></blockquote><p class="from"><a href="#run">← Jai demo, 18 months earlier</a></p>
+  <p class="src">Kelley, <a href="https://github.com/ziglang/zig/issues/18#issuecomment-214479480">issue #18</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2016-05-07">2016-05-07</time></p>
+  <h2>Structs with parameters</h2>
+  <pre>struct GenNode(T: type) {
+    value: T,
+    next: ?&amp;GenNode(T),
+}</pre><p class="from"><a href="#structs">← Jai demo, seven weeks earlier</a></p>
+  <p class="src">Kelley, <a href="https://github.com/ziglang/zig/commit/2ed72022ce56b06bb3e90ca9259065452e209eb9">“support generic data structures”</a></p>
+</li>
+<li class="jai" id="speed">
+  <p class="when"><b>Jai</b> <time datetime="2016-12-21">2016-12-21</time></p>
+  <h2>Fast compilation</h2>
+  <p class="src"><a href="https://www.youtube.com/watch?v=14zlJ98gJKA">Demo: Backend Speedup</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2017-01-22">2017-01-22</time></p>
+  <h2>The <code>comptime</code> keyword</h2>
+  <p>It replaces <code>inline</code> on variables and parameters.</p>
+  <p class="src"><a href="https://github.com/ziglang/zig/commit/47cf8520adb245dbd34ad60fc9206b7eaab5e0be">Commit 47cf852</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2017-01-31">2017-01-31</time></p>
+  <h2>Fast compilation</h2>
+  <blockquote><p>“I'm also hoping to take <mark>inspiration from Jonathan Blow</mark> and make compilation speed so fast that it's not even a big deal to recompile a large project from scratch.”</p></blockquote><p class="from"><a href="#speed">← Jai demo, six weeks earlier</a></p>
+  <p class="src">Kelley, <a href="https://github.com/ziglang/zig/issues/233#issuecomment-276298240">issue #233</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2017-04-14">2017-04-14</time></p>
+  <h2>Allocators</h2>
+  <blockquote><p>“Zig is <mark>taking cues from Jai's</mark> stance on allocators, since that language is being developed by a high-performance game designer for the usecase of high-performance games.”</p></blockquote><p class="from"><a href="#ctx">← Jai demo, 23 months earlier</a></p>
+  <p class="src">Contributor thejoshwolfe, <a href="https://github.com/ziglang/zig/issues/322#issuecomment-294208509">issue #322</a></p>
+</li>
+<li class="zig">
+  <p class="when"><b>Zig</b> <time datetime="2019-05-09">2019-05-09</time></p>
+  <h2>Generics</h2>
+  <blockquote><p>“And generics just fell into my lap”</p></blockquote>
+  <p>Kelley tells it as his own idea. But Zig's generics work the way Blow had shown with polymorphic structs: a compile-time parameter passed as an ordinary argument, where the type is just a value. Zig's first generic data structure, <code>struct GenNode(T: type)</code>, was committed seven weeks after that demo.</p>
+  <p class="from"><a href="#structs">← Jai demo, three years before this talk</a></p>
+  <p class="src">Kelley, <a href="https://youtu.be/Gv2I7qTux7g?t=1263">The Road to Zig 1.0, at 21:03</a></p>
+</li>
+</ol>
+
+<footer class="src">Dates are from GitHub, Hacker News and YouTube, and can differ by a day depending on time zone.</footer>
+</main>
+</body>
+</html>
